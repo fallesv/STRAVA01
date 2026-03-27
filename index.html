@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+      padding: 36px 32px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.6rem;
+      color: #1a202c;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #4a5568;
+      margin-bottom: 6px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1.1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 18px;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+
+    input[type="number"]:focus {
+      border-color: #4299e1;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #4299e1;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 4px;
+    }
+
+    button:hover {
+      background: #2b6cb0;
+    }
+
+    button:active {
+      background: #2c5282;
+    }
+
+    .results {
+      margin-top: 24px;
+      display: none;
+    }
+
+    .results.visible {
+      display: block;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .result-row.sum {
+      background: #ebf8ff;
+      border: 1px solid #bee3f8;
+    }
+
+    .result-row.product {
+      background: #f0fff4;
+      border: 1px solid #c6f6d5;
+    }
+
+    .result-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #4a5568;
+    }
+
+    .result-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1a202c;
+    }
+
+    .result-row.sum .result-value {
+      color: #2b6cb0;
+    }
+
+    .result-row.product .result-value {
+      color: #276749;
+    }
+
+    .error {
+      color: #e53e3e;
+      font-size: 0.85rem;
+      margin-top: -12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Number Calculator</h1>
+
+    <label for="num1">First Number</label>
+    <input type="number" id="num1" placeholder="e.g. 5" />
+
+    <label for="num2">Second Number</label>
+    <input type="number" id="num2" placeholder="e.g. 3" />
+
+    <p class="error" id="error">Please enter valid numbers in both fields.</p>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="results" id="results">
+      <div class="result-row sum">
+        <span class="result-label">Sum</span>
+        <span class="result-value" id="sumValue">—</span>
+      </div>
+      <div class="result-row product">
+        <span class="result-label">Product</span>
+        <span class="result-value" id="productValue">—</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calculate() {
+      const a = document.getElementById("num1").value.trim();
+      const b = document.getElementById("num2").value.trim();
+      const errorEl = document.getElementById("error");
+      const resultsEl = document.getElementById("results");
+
+      if (a === "" || b === "" || isNaN(a) || isNaN(b)) {
+        errorEl.style.display = "block";
+        resultsEl.classList.remove("visible");
+        return;
+      }
+
+      errorEl.style.display = "none";
+
+      const numA = parseFloat(a);
+      const numB = parseFloat(b);
+
+      document.getElementById("sumValue").textContent = numA + numB;
+      document.getElementById("productValue").textContent = numA * numB;
+
+      resultsEl.classList.add("visible");
+    }
+
+    // Allow pressing Enter to calculate
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") calculate();
+    });
+  </script>
+</body>
+</html>
